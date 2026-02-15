@@ -40,8 +40,9 @@ fi
 
 echo "[entrypoint] launching rtl_433"
 /usr/local/bin/rtl_433 \
-    -d serial=WS90 \
+    -d :WS90 \
     -f "$FREQ" \
+    -R 244 \
     -M time:iso \
     -F json:"$FIFO" &
 RTL_PID=$!
@@ -55,7 +56,7 @@ cleanup() {
 trap cleanup INT TERM
 
 echo "[entrypoint] starting ws90_api"
-/usr/local/bin/ws90_api --id 52127
+/usr/local/bin/ws90_api --id 49386
 
 echo "[entrypoint] ws90_api exited, cleaning up"
 cleanup

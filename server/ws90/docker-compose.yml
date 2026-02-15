@@ -8,7 +8,8 @@ services:
         privileged: true
 
         environment:
-            TZ: "America/Chicago"
+            TZ: "Pacific/Auckland"
+            FREQ: 433920000
 
         ports:
             - "7890:7890"
