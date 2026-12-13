@@ -6,10 +6,19 @@ services:
 
         container_name: feeder_wu
         restart: unless-stopped
+        devices:
+          - "/dev/iio_device0:/dev/iio_device0"
 
         # Mount config.json into /app inside the container
         volumes:
             - ./config.json:/app/config.json:ro
+            - type: bind
+              source: /sys/bus/i2c/devices/1-0076/iio:device0
+              target: /sys/bus/i2c/devices/1-0076/iio:device0
+            - type: bind
+              source: /sys/devices
+              target: /sys/devices
+              read_only: true
 
         # Allows the feeder to contact the backend at http://localhost:8889
         network_mode: "host"

@@ -37,6 +37,11 @@ static const std::string SOFTWARE_TYPE =
 // ------------------------------------------------------------
 static constexpr double LUX_TO_WM2 = 0.0079;
 
+// Barometric pressure 
+static const std::string PRESSURE_INPUT_PATH="/sys/bus/i2c/devices/1-0076/iio:device0/in_pressure_input";
+static constexpr double HEIGHT_ABOVE_SEALEVEL = 38.0; // Metres 
+static constexpr double hpaToInHg = 0.029529983071445;
+
 // Report interval (assigned in main)
 int g_interval_sec = 60;
 
@@ -56,6 +61,32 @@ static std::string url_encode(CURL *curl, const std::string &s) {
     std::string out(esc);
     curl_free(esc);
     return out;
+}
+
+static double get_sealevel_pressure_inhg(const double curr_temp_c) {
+   double pressure = 0.0; 
+
+   std::ifstream f(PRESSURE_INPUT_PATH, std::ios::in);
+    if (!f.good()) {
+        return pressure;
+    }
+
+    try {
+        // Read pressure from iio file
+        std::string line;
+        std::getline(f, line);
+        char* end{};
+        pressure = std::strtod(line.c_str(), &end);
+    } catch(...) {
+        return 0.0;
+    }
+
+    // Calculate sea-level pressure based on current temperature. Convert to hPa before 
+    // applying calculation for sea-level adjustment.
+    const double sea_level_hpa = pressure * 10 * std::pow(
+        1.0 - (0.0065 * HEIGHT_ABOVE_SEALEVEL) / (curr_temp_c + 0.0065 * HEIGHT_ABOVE_SEALEVEL + 273.15), -5.25577);
+
+    return sea_level_hpa * hpaToInHg;
 }
 
 // ------------------------------------------------------------
@@ -182,6 +213,11 @@ static bool build_wu_url(CURL *curl, const json &j,
         double lux = j.value("light_lux", 0.0);
         if (lux > 1.0)
             q += "&solarradiation=" + std::to_string(lux * LUX_TO_WM2);
+    }
+
+    double barom_in = get_sealevel_pressure_inhg(tempC);
+    if (barom_in != 0.0) {
+        q += "&baromin=" + std::to_string(barom_in);
     }
 
     q += "&softwaretype=" + url_encode(curl, SOFTWARE_TYPE);
