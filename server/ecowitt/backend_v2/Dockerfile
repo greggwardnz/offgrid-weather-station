@@ -35,8 +35,8 @@ COPY --from=builder /app/ecowitt_backend_v2 /usr/local/bin/ecowitt_backend_v2
 
 # Copy data/config/state files
 COPY config.json /app/config.json
-COPY weather_history_v2.sqlite3 /app/weather_history_v2.sqlite3
-COPY rain_state_v2.json /state/rain_state_v2.json
+# COPY weather_history_v2.sqlite3 /app/weather_history_v2.sqlite3
+# COPY rain_state_v2.json /state/rain_state_v2.json
 
 EXPOSE 8889
 

@@ -9,10 +9,9 @@ if [ ! -p "$FIFO" ]; then
 fi
 
 exec /usr/bin/rtl_433 \
-    -d serial=WS90 \
+    -d :WS90 \
     -f 433920000 \
     -Y classic \
     -s 250k \
-    -g 30 \
     -M time:iso \
     -F json:"$FIFO"

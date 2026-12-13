@@ -32,7 +32,7 @@ using nlohmann::json;
 // Config constants
 // =========================================
 
-static const char *WS90_URL          = "http://172.17.0.1:7890";
+static const char *WS90_URL          = "http://192.168.1.231:7890";
 static const int   POLL_INTERVAL_SEC = 10;
 static const size_t MAX_BODY_SIZE    = 8192;
 
@@ -63,10 +63,10 @@ static std::string get_db_path()
 }
 
 // Historical totals from migration moment
-static const double HISTORICAL_TOTAL_IN   = 62.77;
-static const double HISTORICAL_YEARLY_IN  = 62.77;
-static const double HISTORICAL_MONTHLY_IN = 4.27;
-static const double HISTORICAL_WEEKLY_IN  = 1.96;
+static const double HISTORICAL_TOTAL_IN   = 0.00;
+static const double HISTORICAL_YEARLY_IN  = 0.00;
+static const double HISTORICAL_MONTHLY_IN = 0.00;
+static const double HISTORICAL_WEEKLY_IN  = 0.00;
 
 static const int EVENT_GAP_MIN      = 30;
 static const int HOURLY_WINDOW_SEC  = 3600;
