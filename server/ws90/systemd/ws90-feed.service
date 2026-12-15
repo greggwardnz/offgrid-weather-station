@@ -5,9 +5,9 @@ After=ws90-api.service
 
 [Service]
 Type=simple
-User=vinnie
-WorkingDirectory=/home/vinnie/ws90
-ExecStart=/home/vinnie/ws90/run_ws90_feed.sh
+User=cmx
+WorkingDirectory=/home/cmx/ws90
+ExecStart=/home/cmx/ws90/run_ws90_feed.sh
 Restart=always
 RestartSec=5
 
